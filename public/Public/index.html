@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#0b1220;color:white;
+font-family:Arial,sans-serif;padding:20px;
+}
+header{display:flex;align-items:center;gap:12px}
+.logo{
+background:linear-gradient(135deg,#547cff,#a176f2);
+padding:12px 17px;border-radius:14px;
+font-size:24px;font-weight:bold;
+}
+h1{font-size:22px;margin:0}
+p{color:#9aa9c0}
+.welcome{margin:35px 0}
+.welcome h2{font-size:32px}
+.welcome span{color:#9b91ff}
+.tools{
+display:grid;grid-template-columns:1fr 1fr;
+gap:12px;margin:25px 0;
+}
+.tool{
+background:#17243a;border:1px solid #30415e;
+padding:18px;border-radius:15px;color:white;
+}
+.tool b{display:block;margin-top:9px}
+.chat{
+background:#142137;padding:15px;
+border-radius:18px;margin-top:20px;
+}
+#messages{
+min-height:160px;max-height:300px;
+overflow:auto;white-space:pre-wrap;
+}
+.message{
+background:#263b60;padding:12px;
+border-radius:12px;margin:10px 0;
+overflow-wrap:anywhere;
+}
+form{display:flex;gap:8px;margin-top:15px}
+textarea{
+flex:1;min-width:0;background:#0b1220;
+border:1px solid #43577b;border-radius:12px;
+padding:12px;color:white;
+}
+button{
+background:#718cff;color:white;
+border:0;border-radius:12px;padding:12px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">N</div>
+<div>
+<h1>NOVA AI</h1>
+<small>Your AI Companion</small>
+</div>
+</header>
+
+<section class="welcome">
+<p>✦ YOUR ALL-IN-ONE AI</p>
+<h2>What can I help<br><span>you create today?</span></h2>
+<p>Ask questions, learn and explore new ideas.</p>
+</section>
+
+<div class="tools">
+<div class="tool">✧ <b>AI Chat</b>Ask anything</div>
+<div class="tool">📚 <b>Study AI</b>Learn anything</div>
+<div class="tool">✍️ <b>Writing AI</b>Create content</div>
+<div class="tool">🌐 <b>Translator</b>Translate languages</div>
+<div class="tool">💻 <b>Coding AI</b>Write code</div>
+<div class="tool">🎨 <b>Image AI</b>Coming soon</div>
+</div>
+
+<section class="chat">
+<h3>✦ Chat with NOVA</h3>
+<div id="messages">
+<div class="message">Hello! I'm NOVA AI. How can I help you?</div>
+</div>
+<form id="chatForm">
+<textarea id="prompt" rows="2"
+placeholder="Message NOVA AI..."></textarea>
+<button type="submit">Send</button>
+</form>
+</section>
+
+<script>
+const form=document.getElementById("chatForm");
+const promptBox=document.getElementById("prompt");
+const messages=document.getElementById("messages");
+
+form.addEventListener("submit",async function(e){
+e.preventDefault();
+const message=promptBox.value.trim();
+if(!message)return;
+
+const user=document.createElement("div");
+user.className="message";
+user.textContent="You: "+message;
+messages.appendChild(user);
+promptBox.value="";
+
+const loading=document.createElement("div");
+loading.className="message";
+loading.textContent="NOVA is thinking...";
+messages.appendChild(loading);
+
+try{
+const response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message})
+});
+const data=await response.json();
+if(!response.ok)throw new Error(data.error||"AI error");
+loading.textContent="NOVA: "+data.answer;
+}catch(error){
+loading.textContent="Error: "+error.message;
+}
+messages.scrollTop=messages.scrollHeight;
+});
+</script>
+</body>
+</html>
