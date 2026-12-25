@@ -3,7 +3,9 @@ const express = require("express");
 
 const app = express();
 app.use(express.json());
-app.use(express.static("public"));
+app.get("/", (req, res) => {
+  res.sendFile(__dirname + "/index.html");
+});
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "NOVA AI is running" });
